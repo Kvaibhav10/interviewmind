@@ -1,19 +1,23 @@
+from json import JSONDecodeError
+
 from question import Question
 from interview import Interview
 from ai_client import AiClient
+import json
 
 ai = AiClient()
 prompt = 'Give 3 Python interview questions. Reply ONLY with a JSON list like [{"question": "...", "topic": "...", "difficulty": "..."}]'
 text = ai.ask(prompt)
 print(text)
 
-# old code stays below for now
 
-data = [
-    {"question": "what is self?", "topic": "oops", "difficulty": "easy"},
-    {"question": "what is object", "topic": "class", "difficulty": "medium"},
-    {"question": "what is method", "topic": "methods", "difficulty": "hard"},
-]
+# old code stays below for now
+try:
+    data = json.loads(text)
+except JSONDecodeError:
+    print("AI give bad response")
+    data = []
+
 worng = []
 question_list = []
 for d in data:

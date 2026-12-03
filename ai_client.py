@@ -9,7 +9,7 @@ class AiClient:
     def ask(self, prompt):
         response = self.client.chat.completions.create(
             model=self.model,
-            messages=[{"role": "system", "content": "show me in hind englis and tamil "},
+            messages=[{"role": "system", "content": "You are a helpful assistant. Reply in English only. Follow the reply format exactly."},
                       {"role": "user", "content": prompt},],
         )
         return response.choices[0].message.content
