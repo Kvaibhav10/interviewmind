@@ -1,5 +1,13 @@
 from question import Question
-from interview import Interview          # NEW: bring in the interviewer
+from interview import Interview
+from ai_client import AiClient
+
+ai = AiClient()
+prompt = 'Give 3 Python interview questions. Reply ONLY with a JSON list like [{"question": "...", "topic": "...", "difficulty": "..."}]'
+text = ai.ask(prompt)
+print(text)
+
+# old code stays below for now
 
 data = [
     {"question": "what is self?", "topic": "oops", "difficulty": "easy"},
@@ -18,3 +26,4 @@ interview = Interview(question_list)  # make the interviewer, hand it the pile
 interview.run()                        # call on the OBJECT (small i)
 interview.summary()
 print(worng)
+
