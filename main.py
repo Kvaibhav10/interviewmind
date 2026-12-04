@@ -7,16 +7,18 @@ import json
 
 ai = AiClient()
 prompt = 'Give 3 Python interview questions. Reply ONLY with a JSON list like [{"question": "...", "topic": "...", "difficulty": "..."}]'
-text = ai.ask(prompt)
-print(text)
 
 
-# old code stays below for now
-try:
-    data = json.loads(text)
-except JSONDecodeError:
-    print("AI give bad response")
-    data = []
+
+data = []
+for attempt in range(3):
+    text = ai.ask(prompt)
+    try:
+        data = json.loads("text")
+        break
+    except JSONDecodeError:
+        print(f"Bad reply, retry {attempt + 1}")
+
 
 worng = []
 question_list = []
