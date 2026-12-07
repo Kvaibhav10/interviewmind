@@ -14,11 +14,12 @@ data = []
 for attempt in range(3):
     text = ai.ask(prompt)
     try:
-        data = json.loads("text")
+        data = json.loads(text)
         break
-    except JSONDecodeError:
+    except JSONDecodeError as e:
         print(f"Bad reply, retry {attempt + 1}")
-
+        print(len(text), repr(text[-200:]))
+        print(e)
 
 worng = []
 question_list = []
@@ -28,7 +29,7 @@ for d in data:
     question_list.append(q)            # keep it in the pile
 
 
-interview = Interview(question_list)  # make the interviewer, hand it the pile
+interview = Interview(question_list,ai)  # make the interviewer, hand it the pile
 interview.run()                        # call on the OBJECT (small i)
 interview.summary()
 print(worng)
